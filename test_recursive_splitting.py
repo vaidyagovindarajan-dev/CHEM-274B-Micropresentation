@@ -30,7 +30,14 @@ def main():
     ]
 
     cost = Cost(alpha=1, beta=5)
+######################################################################################
+    #Store the results of each query before splitting
+    workload_results_before = []
 
+    for q in workload:
+        results, stats = query_bucket(root, q.a, q.b, q.tau)
+        workload_results_before.append(results)
+#####################################################################################
     # Query before recursive splitting
     results_before, stats_before = query_bucket(
         root, 42800, 43200, 0.10
@@ -42,7 +49,30 @@ def main():
 
     # Perform recursive splitting
     splits = recursive_split(root, workload, cost)
+#############################################################################################
+    #Now we need to check if recursive splitting affects
+    #the results of any query in our workload
+    for i, q in enumerate(workload):
 
+        results, stats = query_bucket(root, q.a, q.b, q.tau)
+
+        before = {
+            e.event_id: p
+            for e, p in workload_results_before[i]
+        }
+
+        after = {
+            e.event_id: p
+            for e, p in results
+        }
+
+    #Make sure no valid events were lost during partitioning
+        assert before == after
+
+        print("Query", i + 1, "passed")
+
+    print("All workload queries passed")
+###################################################################################################
     # Query after recursive splitting
     results_after, stats_after = query_bucket(
         root, 42800, 43200, 0.10
@@ -57,7 +87,7 @@ def main():
     ###- Probability evaluations: How many individual genomic event probabilities are calculated.
     ###- Cost: The total weighted computational cost of performing the query.
 
-    
+
     #Compare the computational cost before recursive splitting
     print("\n--- BEFORE SPLITTING ---")
     print("Nodes visited:", stats_before.nodes_visited)
