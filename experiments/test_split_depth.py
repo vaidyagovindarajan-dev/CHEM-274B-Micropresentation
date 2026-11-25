@@ -10,6 +10,26 @@ from generate_data import generate_events
 
 # Goal: Determine whether deeper splitting
 # can reduce the query cost
+# Investigate how splitting depth affects query performance
+# and identify potential limitations of greedy recursive splitting.
+#
+# How it works:
+# - Generate datasets of 100, 1000, and 10000 genomic events.
+# - Force buckets to split to different depths from 0 to 5.
+# - Execute the same query workload at each depth.
+# - Measure nodes visited, probability evaluations, and weighted cost.
+# - Compare performance across different splitting depths.
+#
+# Findings:
+# - Deeper partitions can reduce probability evaluations.
+# - For larger datasets, the query cost increases at depth 2
+#   but decreases significantly at depth 3.
+# - Greedy splitting may miss these deeper improvements.
+# - These findings motivate the use of lookahead splitting.
+#
+# Limitation:
+# - Forced splitting does not consider whether individual
+#   splits are beneficial or account for splitting overhead.
 
 
 def split_to_depth(bucket, max_depth, depth=0):

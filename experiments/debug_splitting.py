@@ -10,6 +10,22 @@ from generate_data import generate_events
 
 
 # Goal: Understand why additional splits are rejected
+# Investigate why greedy recursive splitting stops
+# after the first split for larger datasets.
+#
+# How it works:
+# - Generate datasets of different sizes.
+# - Evaluate the splitting benefit of the root bucket.
+# - Calculate the amortized splitting cost and net gain.
+# - Evaluate the left and right child buckets.
+# - Determine whether each bucket should be split.
+#
+# Findings:
+# - The root bucket has a positive net gain for all datasets.
+# - Both child buckets have negative net gains for datasets
+#   containing 1000 and 10000 events.
+# - These results explain why greedy splitting stops early
+#   and motivate the development of lookahead splitting.
 
 workload = [
     IntervalQuery(42800, 43200, 0.10),
