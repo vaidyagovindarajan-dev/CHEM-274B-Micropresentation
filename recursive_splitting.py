@@ -2,6 +2,27 @@ from quash import should_split_bucket
 
 "Goal: Extend the spatial directory to support recursive adaptive splitting"
 
+# The algorithm evaluates the immediate benefit of splitting
+# a bucket before deciding whether to continue partitioning.
+#
+# How it works:
+# - Calculate the expected net gain of splitting a bucket.
+# - Accept the split if the net gain is positive.
+# - Recursively evaluate the left and right child buckets.
+# - Stop if the maximum depth is reached, the bucket contains
+#   too few events, or the split is not beneficial.
+#
+# Advantages:
+# - Reduces unnecessary probability evaluations.
+# - Avoids splitting buckets without immediate benefits.
+#
+# Limitations:
+# - Only considers immediate improvements.
+# - May become trapped in a local optimum and miss
+
+
+
+
 def recursive_split(bucket, workload, cost,
                     max_depth=5, min_events=2, depth=0):
 
