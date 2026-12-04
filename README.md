@@ -100,5 +100,5 @@ The index stores the events and a summary for each bucket. Recursive and lookahe
 
 - David: Organized group communication, researched the problem and reviewed project goals, developed the Python demonstration notebook by integrating teammates' scripts and adding benchmark visualizations, and added instructions and discussion points to the README
 - Grace: TODO
-- Adam: TODO
+- Adam: I worked on the final two slides of the presentation and provided the information for them. I wrote a code to test real data (HG002) through QUASH, and for slide 11, some data (from the same database)  was run though my computer using Sniffles2software.
 - Vaidya: TODO
