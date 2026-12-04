@@ -10,7 +10,7 @@ import random, sys, time
 from quash import GenomicEvent, Bucket, Cost, IntervalQuery, query_bucket, overlap_probability
 from lookahead_splitting import lookahead_split
 
-LENGTH = 64_444_167  # chr20, GRCh38
+LENGTH = 64_444_167  # chromosome 20
 
 events = []
 for line in open(sys.argv[1]):
@@ -36,7 +36,7 @@ def run(roots_for, load):
         results.append(found)
     return nodes, evals, total, results, time.perf_counter() - start
 
-# fixed-width bins: look up only the bins within reach of the query
+# fixed-width bins
 def fixed(k):
     w = LENGTH / k
     groups = [[] for _ in range(k)]
@@ -46,7 +46,7 @@ def fixed(k):
     reach = 6 * max(e.sigma for e in events)
     return lambda q: bins[max(int((q.a - reach) // w), 0):min(int((q.b + reach) // w), k - 1) + 1]
 
-# 10 kb windows placed near randomly chosen calls
+# 10 kb windows placed near chosen calls
 def queries(n, seed):
     rng = random.Random(seed)
     starts = [rng.choice(events).mu - rng.uniform(0, 10_000) for _ in range(n)]
