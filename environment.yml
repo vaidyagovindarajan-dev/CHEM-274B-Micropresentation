@@ -1,0 +1,11 @@
+name: quash
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - scipy>=1.13,<2
+  - matplotlib>=3.8,<4
+  - ipython>=8.25,<10
+  - ipykernel>=6.29,<7
+  - notebook>=7.2,<8
+  - jupyterlab>=4.2,<5
