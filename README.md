@@ -99,6 +99,6 @@ The index stores the events and a summary for each bucket. Recursive and lookahe
 ## Team Contribution Statement
 
 - David: Organized group communication, researched the problem and reviewed project goals, developed the Python demonstration notebook by integrating teammates' scripts and adding benchmark visualizations, and added instructions and discussion points to the README
-- Grace: TODO
+- Grace: Developed and implemented the recursive and lookahead splitting algorithms as extensions of the original QUASH base code. Generated synthetic genomic datasets, developed benchmarks to compare the three splitting strategies, and evaluated their performance based on query execution time, nodes visited, probability evaluations, and weighted computational cost. Also implemented tests to verify query consistency and investigated how splitting depth affects computational efficiency.
 - Adam: I worked on the final two slides of the presentation and provided the information for them. I wrote a code to test real data (HG002) through QUASH, and for slide 11, some data (from the same database)  was run though my computer using Sniffles2software.
 - Vaidya: Developed initial concept and background for the project fundamentals and goals. Developed the basecode that was ultimately integrated into the final notebook. 
